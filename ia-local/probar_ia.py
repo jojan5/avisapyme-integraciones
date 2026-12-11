@@ -96,7 +96,8 @@ def generar(a, mensaje):
 def valido(original, texto):
     """Misma comprobación que la app: no puede perder números ni enlaces."""
     tokens = re.findall(r"https?://\S+|\d[\d:.,/-]*\d|\d", original)
-    return 0 < len(texto) <= 480 and all(t in texto for t in tokens)
+    inventa = any(c in texto and c not in original for c in "[]{}")
+    return 0 < len(texto) <= 480 and all(t in texto for t in tokens) and not inventa
 
 
 def main():
