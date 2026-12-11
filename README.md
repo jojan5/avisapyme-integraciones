@@ -113,11 +113,15 @@ En la app: **Mensajes personalizados con IA → Activar IA → Proveedor**.
 | llama.cpp | `ia-local/llama-cpp-servidor.md` | `http://IP-PC:8080/v1/chat/completions` |
 | OpenAI o compatible | no hace falta | `https://api.openai.com/v1/chat/completions` y tu clave |
 | Claude (Anthropic) | no hace falta | `https://api.anthropic.com/v1/messages` y tu clave |
+| Warp (agentes en la nube) | no hace falta | `https://app.warp.dev/api/v1`, modelo `claude-5-5-haiku-low` y tu clave `wk-1…` |
+
+Con Warp, cada SMS es una ejecución de agente en la nube: tarda unos 15 s y gasta créditos de tu cuenta (unos 0.005 USD por SMS con `claude-5-5-haiku-low`). Funciona mejor si pasas datos del cliente en `context`; sin ellos, casi no cambia el texto.
 
 Antes de configurarlo en la app, pruébalo desde la PC:
 
 ```
 python ia-local/probar_ia.py --url http://192.168.1.10:11434/v1/chat/completions --modelo llama3.2
+python ia-local/probar_ia.py --proveedor warp --url https://app.warp.dev/api/v1 --modelo claude-5-5-haiku-low --clave wk-1... --contexto "Luis, cliente desde 2022" --veces 1
 ```
 
 La app descarta cualquier texto de la IA que pierda o cambie un número, una fecha o un enlace del mensaje original. En ese caso envía el original.
