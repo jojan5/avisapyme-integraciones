@@ -1,0 +1,21 @@
+<!--
+  Avisos de Traccar por SMS a través de GPSRastreo SMS.
+  Añade estas líneas dentro de <properties> en conf/traccar.xml y reinicia Traccar.
+  Luego, en Traccar: Configuración → Notificaciones → canal "SMS".
+  El número de cada usuario se toma de su campo "Teléfono".
+-->
+<entry key='notificator.types'>web,mail,sms</entry>
+
+<!-- Dirección del teléfono (normal: 8082, Pro: 8083) -->
+<entry key='sms.http.url'>http://192.168.1.50:8082/</entry>
+
+<!-- Clave de un sitio creado en la app, por ejemplo uno llamado "Traccar" -->
+<entry key='sms.http.authorization'>PEGA-AQUI-LA-CLAVE</entry>
+
+<!-- Cuerpo de la petición. Añade "ai": true para que la IA reescriba cada aviso. -->
+<entry key='sms.http.template'>
+{
+    "to": "{phone}",
+    "message": "{message}"
+}
+</entry>

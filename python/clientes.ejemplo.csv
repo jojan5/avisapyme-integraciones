@@ -1,0 +1,3 @@
+telefono,nombre,pedido,contexto,mensaje
++527220000001,Ana,4521,Clienta frecuente,"Hola {nombre}, tu pedido {pedido} llega hoy entre 3 y 5 pm."
++527220000002,Luis,4522,Primer pedido,"Hola {nombre}, tu pedido {pedido} ya va en camino."
