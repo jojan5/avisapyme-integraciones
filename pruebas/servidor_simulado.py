@@ -1,5 +1,5 @@
 """
-Servidor que imita la API de GPSRastreo SMS para probar integraciones sin el teléfono.
+Servidor que imita la API de AvisaPyme para probar integraciones sin el teléfono.
 No envía SMS: solo los muestra en pantalla.
 
     python servidor_simulado.py [--puerto 8082] [--clave clave-de-prueba] [--limite 30] [--pro]
@@ -33,7 +33,7 @@ def crear_manejador(clave, limite):
 
         def do_GET(self):
             lim = f"{estado['enviados']}/{limite}" if limite else "sin límite"
-            self._responder(200, f"<p>Servidor simulado GPSRastreo SMS. Enviados: {lim}</p>")
+            self._responder(200, f"<p>Servidor simulado AvisaPyme. Enviados: {lim}</p>")
 
         def do_POST(self):
             if self.headers.get("Authorization") != clave:

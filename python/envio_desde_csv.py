@@ -19,7 +19,7 @@ import csv
 import os
 import sys
 
-from gpsrastreo_sms import GpsRastreoSms
+from avisapyme import AvisaPyme
 
 # La consola de Windows no siempre usa UTF-8: evita errores con acentos y símbolos
 for _s in (sys.stdout, sys.stderr):
@@ -37,8 +37,8 @@ class _Faltante(dict):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("csv")
-    p.add_argument("--url", default=os.environ.get("GPSR_URL"))
-    p.add_argument("--clave", default=os.environ.get("GPSR_CLAVE"))
+    p.add_argument("--url", default=os.environ.get("AVISAPYME_URL"))
+    p.add_argument("--clave", default=os.environ.get("AVISAPYME_CLAVE"))
     p.add_argument("--ai", action="store_true", help="personalizar todos con IA")
     p.add_argument("--espera", type=int, default=60, help="segundos de espera si hay límite (429)")
     p.add_argument("--simular", action="store_true", help="no envía nada, solo muestra")
@@ -51,7 +51,7 @@ def main():
 
     if not a.simular and (not a.url or not a.clave):
         p.error("faltan --url y --clave (o usa --simular)")
-    sms = None if a.simular else GpsRastreoSms(a.url, a.clave)
+    sms = None if a.simular else AvisaPyme(a.url, a.clave)
 
     ok = fallos = 0
     for i, fila in enumerate(filas, 1):

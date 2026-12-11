@@ -1,12 +1,12 @@
 // Ejemplo con Express: tu página web llama a /api/sms y tu servidor reenvía al teléfono.
 //   npm install express
-//   GPSR_URL=http://192.168.1.50:8082 GPSR_CLAVE=xxxx node express-ejemplo.mjs
+//   AVISAPYME_URL=http://192.168.1.50:8082 AVISAPYME_CLAVE=xxxx node express-ejemplo.mjs
 import express from 'express';
-import { GpsRastreoSms } from './gpsrastreo-sms.mjs';
+import { AvisaPyme } from './avisapyme.mjs';
 
 const app = express();
 app.use(express.json());
-const sms = new GpsRastreoSms(process.env.GPSR_URL, process.env.GPSR_CLAVE);
+const sms = new AvisaPyme(process.env.AVISAPYME_URL, process.env.AVISAPYME_CLAVE);
 
 app.post('/api/sms', async (req, res) => {
   // Aquí comprueba que el usuario tiene sesión iniciada antes de enviar nada.

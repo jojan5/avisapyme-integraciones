@@ -1,6 +1,8 @@
-# GPSRastreo SMS · Integraciones
+# AvisaPyme · Integraciones
 
-Scripts para enviar SMS desde tus páginas web, sistemas y servicios a través del teléfono con **GPSRastreo SMS** (versión normal o Pro). También incluye la configuración de IA local (Ollama, llama.cpp) para personalizar los mensajes.
+**AvisaPyme** convierte un teléfono Android en el centro de avisos de tu pyme: confirmaciones de pedidos, recordatorios de pago y de citas, alertas de rastreo o mensajes a clientes, enviados por SMS desde tu propio número y, si quieres, personalizados con IA.
+
+Scripts para enviar SMS desde tus páginas web, sistemas y servicios a través del teléfono con **AvisaPyme** (versión normal o Pro). También incluye la configuración de IA local (Ollama, llama.cpp) para personalizar los mensajes.
 
 | Carpeta | Para qué |
 |---|---|
@@ -14,7 +16,7 @@ Scripts para enviar SMS desde tus páginas web, sistemas y servicios a través d
 
 ## 1. Preparar el teléfono
 
-1. Abre **GPSRastreo Pasarela** (o **GPSRastreo Pasarela Pro**) y marca **Activar servicio**.
+1. Abre **AvisaPyme Pasarela** (o **AvisaPyme Pasarela Pro**) y marca **Activar servicio**.
 2. Anota la dirección de **Direcciones**, por ejemplo `http://192.168.1.50:8082`.
    - Versión normal: puerto **8082**.
    - Versión Pro: puerto **8083**.
@@ -73,23 +75,23 @@ El teléfono envía los SMS de la cola uno a uno, con el intervalo configurado (
 **PHP**
 
 ```php
-require 'php/GpsRastreoSms.php';
-$sms = new GpsRastreoSms('http://192.168.1.50:8082', 'TU-CLAVE');
+require 'php/AvisaPyme.php';
+$sms = new AvisaPyme('http://192.168.1.50:8082', 'TU-CLAVE');
 $r = $sms->enviar('+527220000000', 'Tu pedido llega hoy', ['ai' => true]);
 ```
 
 **Node.js**
 
 ```js
-import { GpsRastreoSms } from './javascript/gpsrastreo-sms.mjs';
-const sms = new GpsRastreoSms('http://192.168.1.50:8082', 'TU-CLAVE');
+import { AvisaPyme } from './javascript/avisapyme.mjs';
+const sms = new AvisaPyme('http://192.168.1.50:8082', 'TU-CLAVE');
 await sms.enviar('+527220000000', 'Tu pedido llega hoy');
 ```
 
 **Python**
 
 ```
-python python/gpsrastreo_sms.py --url http://192.168.1.50:8082 --clave TU-CLAVE +527220000000 "Hola"
+python python/avisapyme.py --url http://192.168.1.50:8082 --clave TU-CLAVE +527220000000 "Hola"
 python python/envio_desde_csv.py python/clientes.ejemplo.csv --simular
 ```
 

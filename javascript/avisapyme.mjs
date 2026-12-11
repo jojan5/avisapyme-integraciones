@@ -1,14 +1,14 @@
 /**
- * Cliente Node.js (18+) para la pasarela GPSRastreo SMS.
+ * Cliente Node.js (18+) para la pasarela AvisaPyme.
  *
- *   import { GpsRastreoSms } from './gpsrastreo-sms.mjs';
- *   const sms = new GpsRastreoSms('http://192.168.1.50:8082', 'TU-CLAVE');
+ *   import { AvisaPyme } from './avisapyme.mjs';
+ *   const sms = new AvisaPyme('http://192.168.1.50:8082', 'TU-CLAVE');
  *   await sms.enviar('+527220000000', 'Tu pedido llega hoy', { ai: true });
  *
  * Úsalo desde tu servidor (Node, Express, Next.js API...), no desde el navegador:
  * la clave quedaría a la vista y el teléfono no acepta peticiones de otro dominio (CORS).
  */
-export class GpsRastreoSms {
+export class AvisaPyme {
   constructor(url, clave, { timeoutMs = 15000 } = {}) {
     this.url = url.replace(/\/+$/, '') + '/';
     this.clave = clave;

@@ -1,14 +1,14 @@
 """
-Cliente Python (3.8+, sin dependencias) para la pasarela GPSRastreo SMS.
+Cliente Python (3.8+, sin dependencias) para la pasarela AvisaPyme.
 
 Como librería:
-    from gpsrastreo_sms import GpsRastreoSms
-    sms = GpsRastreoSms("http://192.168.1.50:8082", "TU-CLAVE")
+    from avisapyme import AvisaPyme
+    sms = AvisaPyme("http://192.168.1.50:8082", "TU-CLAVE")
     r = sms.enviar("+527220000000", "Tu pedido llega hoy", ai=True)
 
 Desde la terminal:
-    python gpsrastreo_sms.py --url http://192.168.1.50:8082 --clave TU-CLAVE +527220000000 "Hola"
-    (o pon GPSR_URL y GPSR_CLAVE como variables de entorno)
+    python avisapyme.py --url http://192.168.1.50:8082 --clave TU-CLAVE +527220000000 "Hola"
+    (o pon AVISAPYME_URL y AVISAPYME_CLAVE como variables de entorno)
 """
 import argparse
 import json
@@ -32,7 +32,7 @@ TEXTOS = {
 }
 
 
-class GpsRastreoSms:
+class AvisaPyme:
     def __init__(self, url, clave, timeout=15):
         self.url = url.rstrip("/") + "/"
         self.clave = clave
@@ -79,18 +79,18 @@ class GpsRastreoSms:
 
 
 def main():
-    p = argparse.ArgumentParser(description="Enviar un SMS con GPSRastreo SMS")
+    p = argparse.ArgumentParser(description="Enviar un SMS con AvisaPyme")
     p.add_argument("para")
     p.add_argument("mensaje")
-    p.add_argument("--url", default=os.environ.get("GPSR_URL"))
-    p.add_argument("--clave", default=os.environ.get("GPSR_CLAVE"))
+    p.add_argument("--url", default=os.environ.get("AVISAPYME_URL"))
+    p.add_argument("--clave", default=os.environ.get("AVISAPYME_CLAVE"))
     p.add_argument("--ai", action="store_true", help="personalizar con IA")
     p.add_argument("--contexto", help="datos del destinatario para la IA (Pro)")
     a = p.parse_args()
     if not a.url or not a.clave:
-        p.error("faltan --url y --clave (o las variables GPSR_URL y GPSR_CLAVE)")
+        p.error("faltan --url y --clave (o las variables AVISAPYME_URL y AVISAPYME_CLAVE)")
 
-    r = GpsRastreoSms(a.url, a.clave).enviar(a.para, a.mensaje, ai=a.ai, context=a.contexto)
+    r = AvisaPyme(a.url, a.clave).enviar(a.para, a.mensaje, ai=a.ai, context=a.contexto)
     print("SMS en cola." if r["ok"] else f"Error: {r['error']}")
     sys.exit(0 if r["ok"] else 1)
 

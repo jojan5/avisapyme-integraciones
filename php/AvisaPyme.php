@@ -1,16 +1,16 @@
 <?php
 /**
- * Cliente PHP para la pasarela GPSRastreo SMS (versión normal y Pro).
+ * Cliente PHP para la pasarela AvisaPyme (versión normal y Pro).
  *
  * Uso:
- *   require 'GpsRastreoSms.php';
- *   $sms = new GpsRastreoSms('http://192.168.1.50:8082', 'TU-CLAVE-DEL-SITIO');
+ *   require 'AvisaPyme.php';
+ *   $sms = new AvisaPyme('http://192.168.1.50:8082', 'TU-CLAVE-DEL-SITIO');
  *   $r = $sms->enviar('+527220000000', 'Tu pedido 4521 llega hoy.');
  *   if (!$r['ok']) echo $r['error'];
  *
  * Requiere PHP 7.4+. Usa la extensión curl si está activada; si no, funciona igual sin ella.
  */
-class GpsRastreoSms
+class AvisaPyme
 {
     private string $url;
     private string $clave;

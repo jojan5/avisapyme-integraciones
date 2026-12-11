@@ -1,5 +1,5 @@
 <!--
-  Avisos de Traccar por SMS a través de GPSRastreo SMS.
+  Avisos de Traccar por SMS a través de AvisaPyme.
   Añade estas líneas dentro de <properties> en conf/traccar.xml y reinicia Traccar.
   Luego, en Traccar: Configuración → Notificaciones → canal "SMS".
   El número de cada usuario se toma de su campo "Teléfono".

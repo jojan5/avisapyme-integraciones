@@ -5,12 +5,12 @@
  *
  * IMPORTANTE: protege esta página (login, .htaccess...) para que nadie más envíe SMS.
  */
-require __DIR__ . '/GpsRastreoSms.php';
+require __DIR__ . '/AvisaPyme.php';
 $config = require __DIR__ . '/config.php';
 
 $resultado = null;
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $sms = new GpsRastreoSms($config['url'], $config['clave']);
+    $sms = new AvisaPyme($config['url'], $config['clave']);
     $opciones = [];
     if (!empty($_POST['ai'])) {
         $opciones['ai'] = true;
@@ -27,7 +27,7 @@ $h = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Enviar SMS · GPSRastreo</title>
+    <title>Enviar SMS · AvisaPyme</title>
     <style>
         body { font-family: system-ui, sans-serif; max-width: 520px; margin: 40px auto; padding: 0 16px; }
         label { display: block; margin-top: 14px; font-weight: 600; }

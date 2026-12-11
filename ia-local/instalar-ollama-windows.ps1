@@ -1,4 +1,4 @@
-﻿# Instala Ollama en una PC con Windows y la deja lista para que GPSRastreo SMS la use por la red local.
+﻿# Instala Ollama en una PC con Windows y la deja lista para que AvisaPyme la use por la red local.
 # Ejecuta en PowerShell COMO ADMINISTRADOR:
 #   powershell -ExecutionPolicy Bypass -File .\instalar-ollama-windows.ps1 [-Modelo llama3.2]
 param([string] $Modelo = 'llama3.2')

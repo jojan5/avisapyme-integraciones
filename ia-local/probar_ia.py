@@ -1,5 +1,5 @@
 """
-Prueba un servidor de IA con las mismas instrucciones que usa GPSRastreo SMS,
+Prueba un servidor de IA con las mismas instrucciones que usa AvisaPyme,
 antes de configurarlo en la app.
 
     python probar_ia.py --url http://192.168.1.10:11434/v1/chat/completions --modelo llama3.2
@@ -47,7 +47,7 @@ def generar_warp(a, usuario):
     cab = {"Authorization": f"Bearer {a.clave}", "Content-Type": "application/json"}
     prompt = (f"<instrucciones>\n{INSTRUCCIONES}\n</instrucciones>\n\n{usuario}\n\n"
               "Escribe solo el SMS final. No ejecutes comandos, no edites archivos ni uses herramientas.")
-    run_id = post(f"{base}/agent/runs", cab, {"prompt": prompt, "title": "GPSRastreo SMS",
+    run_id = post(f"{base}/agent/runs", cab, {"prompt": prompt, "title": "AvisaPyme",
                                               "config": {"model_id": a.modelo, "idle_timeout_minutes": 0}})["run_id"]
     limite = time.time() + 300
     while time.time() < limite:

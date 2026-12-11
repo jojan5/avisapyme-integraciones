@@ -1,5 +1,5 @@
 #!/bin/sh
-# Instala Ollama en Linux (PC o servidor) y lo abre a la red local para GPSRastreo SMS.
+# Instala Ollama en Linux (PC o servidor) y lo abre a la red local para AvisaPyme.
 #   sudo sh instalar-ollama-linux.sh [modelo]
 set -e
 MODELO="${1:-llama3.2}"
