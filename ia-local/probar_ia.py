@@ -25,7 +25,7 @@ for _s in (sys.stdout, sys.stderr):
 INSTRUCCIONES = (
     "Reescribe el siguiente SMS en español con una redacción natural y un poco distinta cada vez, "
     "como lo escribiría una persona. Conserva exactamente todos los datos: nombres, números, "
-    "fechas, horas, direcciones, enlaces y códigos. No inventes información. Máximo 300 caracteres. "
+    "fechas, horas, direcciones, enlaces y códigos. No inventes información. No uses emojis. Máximo 300 caracteres. "
     "Responde solo con el texto del SMS, sin comillas ni explicaciones."
 )
 
